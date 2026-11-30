@@ -1,0 +1,36 @@
+# 模型与图表缓存（体积大且可重建）
+vendor/
+.mplcache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+tmp/
+
+# 全量原始数据：不进入版本库（见 README「数据与合规」）
+data_raw/
+data_processed/
+
+# 逐条预测与逐条维度标注：含评论文本，体积 5.7 MB，不入库
+results/*_predictions.csv
+results/rq3_dimensions.csv
+results/*.npy
+
+# 只保留 100 条示例；G0 阶段按片导出的完整 150 条/片不入库
+samples/*.csv
+!samples/sample_100.csv
+
+# 生成物
+docs/_preview/
+docs/*.pdf
+
+# 保留：results/ 下的汇总指标（metrics_*.json、rq1_*.json、wp05/06、film_scores、table2 等）
+#      —— 它们不含原始文本，是报告数字的直接来源，需要随仓库一起走
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 一次性调试脚本（含本机路径）
+tools/_*.py

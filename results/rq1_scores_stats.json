@@ -1,0 +1,27 @@
+{
+  "n_films": 26,
+  "douban_mean": 6.981,
+  "douban_std": 0.93,
+  "douban_range": 3.9,
+  "douban_min": 5.0,
+  "douban_max": 8.9,
+  "douban_levels": 21,
+  "maoyan_mean": 9.204,
+  "maoyan_std": 0.257,
+  "maoyan_range": 1.0,
+  "maoyan_min": 8.7,
+  "maoyan_max": 9.7,
+  "maoyan_levels": 10,
+  "gap_mean": 2.223,
+  "gap_ci95": [
+    1.9,
+    2.531
+  ],
+  "gap_min": 0.3,
+  "gap_max": 3.9,
+  "pearson_level": 0.473,
+  "spearman_rank": 0.483,
+  "pearson_douban_vs_gap": -0.963,
+  "maoyan_cv": 0.0279,
+  "douban_cv": 0.1332
+}

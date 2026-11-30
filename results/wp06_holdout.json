@@ -1,0 +1,387 @@
+{
+  "n_human": 300,
+  "n_train": 7406,
+  "excluded": 303,
+  "lexicon": {
+    "all": {
+      "accuracy": 0.5833,
+      "macro_f1": 0.5837,
+      "per_class_f1": {
+        "neg": 0.5629,
+        "neu": 0.5089,
+        "pos": 0.6794
+      },
+      "per_class_precision": {
+        "neg": 0.9038,
+        "neu": 0.3826,
+        "pos": 0.7172
+      },
+      "per_class_recall": {
+        "neg": 0.4087,
+        "neu": 0.76,
+        "pos": 0.6455
+      },
+      "confusion": [
+        [
+          47,
+          54,
+          14
+        ],
+        [
+          4,
+          57,
+          14
+        ],
+        [
+          1,
+          38,
+          71
+        ]
+      ],
+      "n": 300
+    },
+    "douban": {
+      "accuracy": 0.5133,
+      "macro_f1": 0.514,
+      "per_class_f1": {
+        "neg": 0.4186,
+        "neu": 0.5116,
+        "pos": 0.6118
+      },
+      "per_class_precision": {
+        "neg": 0.8571,
+        "neu": 0.375,
+        "pos": 0.6341
+      },
+      "per_class_recall": {
+        "neg": 0.2769,
+        "neu": 0.8049,
+        "pos": 0.5909
+      },
+      "confusion": [
+        [
+          18,
+          38,
+          9
+        ],
+        [
+          2,
+          33,
+          6
+        ],
+        [
+          1,
+          17,
+          26
+        ]
+      ],
+      "n": 150
+    },
+    "maoyan": {
+      "accuracy": 0.6533,
+      "macro_f1": 0.649,
+      "per_class_f1": {
+        "neg": 0.716,
+        "neu": 0.5053,
+        "pos": 0.7258
+      },
+      "per_class_precision": {
+        "neg": 0.9355,
+        "neu": 0.3934,
+        "pos": 0.7759
+      },
+      "per_class_recall": {
+        "neg": 0.58,
+        "neu": 0.7059,
+        "pos": 0.6818
+      },
+      "confusion": [
+        [
+          29,
+          16,
+          5
+        ],
+        [
+          2,
+          24,
+          8
+        ],
+        [
+          0,
+          21,
+          45
+        ]
+      ],
+      "n": 150
+    }
+  },
+  "tfidf_lr": {
+    "all": {
+      "accuracy": 0.59,
+      "macro_f1": 0.5334,
+      "per_class_f1": {
+        "neg": 0.623,
+        "neu": 0.2906,
+        "pos": 0.6867
+      },
+      "per_class_precision": {
+        "neg": 0.8382,
+        "neu": 0.4048,
+        "pos": 0.5421
+      },
+      "per_class_recall": {
+        "neg": 0.4957,
+        "neu": 0.2267,
+        "pos": 0.9364
+      },
+      "confusion": [
+        [
+          57,
+          20,
+          38
+        ],
+        [
+          9,
+          17,
+          49
+        ],
+        [
+          2,
+          5,
+          103
+        ]
+      ],
+      "n": 300
+    },
+    "douban": {
+      "accuracy": 0.5267,
+      "macro_f1": 0.48,
+      "per_class_f1": {
+        "neg": 0.6055,
+        "neu": 0.2154,
+        "pos": 0.619
+      },
+      "per_class_precision": {
+        "neg": 0.75,
+        "neu": 0.2917,
+        "pos": 0.4756
+      },
+      "per_class_recall": {
+        "neg": 0.5077,
+        "neu": 0.1707,
+        "pos": 0.8864
+      },
+      "confusion": [
+        [
+          33,
+          14,
+          18
+        ],
+        [
+          9,
+          7,
+          25
+        ],
+        [
+          2,
+          3,
+          39
+        ]
+      ],
+      "n": 150
+    },
+    "maoyan": {
+      "accuracy": 0.6533,
+      "macro_f1": 0.5896,
+      "per_class_f1": {
+        "neg": 0.6486,
+        "neu": 0.3846,
+        "pos": 0.7356
+      },
+      "per_class_precision": {
+        "neg": 1.0,
+        "neu": 0.5556,
+        "pos": 0.5926
+      },
+      "per_class_recall": {
+        "neg": 0.48,
+        "neu": 0.2941,
+        "pos": 0.9697
+      },
+      "confusion": [
+        [
+          24,
+          6,
+          20
+        ],
+        [
+          0,
+          10,
+          24
+        ],
+        [
+          0,
+          2,
+          64
+        ]
+      ],
+      "n": 150
+    }
+  },
+  "textcnn": {
+    "epochs": 15,
+    "all": {
+      "accuracy": 0.6633,
+      "macro_f1": 0.6308,
+      "per_class_f1": {
+        "neg": 0.6919,
+        "neu": 0.4167,
+        "pos": 0.7837
+      },
+      "per_class_precision": {
+        "neg": 0.7604,
+        "neu": 0.4348,
+        "pos": 0.7111
+      },
+      "per_class_recall": {
+        "neg": 0.6348,
+        "neu": 0.4,
+        "pos": 0.8727
+      },
+      "confusion": [
+        [
+          73,
+          31,
+          11
+        ],
+        [
+          17,
+          30,
+          28
+        ],
+        [
+          6,
+          8,
+          96
+        ]
+      ],
+      "n": 300
+    },
+    "douban": {
+      "accuracy": 0.6,
+      "macro_f1": 0.5819,
+      "per_class_f1": {
+        "neg": 0.6555,
+        "neu": 0.3704,
+        "pos": 0.72
+      },
+      "per_class_precision": {
+        "neg": 0.7222,
+        "neu": 0.375,
+        "pos": 0.6429
+      },
+      "per_class_recall": {
+        "neg": 0.6,
+        "neu": 0.3659,
+        "pos": 0.8182
+      },
+      "confusion": [
+        [
+          39,
+          21,
+          5
+        ],
+        [
+          11,
+          15,
+          15
+        ],
+        [
+          4,
+          4,
+          36
+        ]
+      ],
+      "n": 150
+    },
+    "maoyan": {
+      "accuracy": 0.7267,
+      "macro_f1": 0.681,
+      "per_class_f1": {
+        "neg": 0.7391,
+        "neu": 0.4762,
+        "pos": 0.8276
+      },
+      "per_class_precision": {
+        "neg": 0.8095,
+        "neu": 0.5172,
+        "pos": 0.7595
+      },
+      "per_class_recall": {
+        "neg": 0.68,
+        "neu": 0.4412,
+        "pos": 0.9091
+      },
+      "confusion": [
+        [
+          34,
+          10,
+          6
+        ],
+        [
+          6,
+          15,
+          13
+        ],
+        [
+          2,
+          4,
+          60
+        ]
+      ],
+      "n": 150
+    }
+  },
+  "lexicon_pred_dist": {
+    "neg": {
+      "douban": 0.14,
+      "maoyan": 0.2067
+    },
+    "neu": {
+      "douban": 0.5867,
+      "maoyan": 0.4067
+    },
+    "pos": {
+      "douban": 0.2733,
+      "maoyan": 0.3867
+    }
+  },
+  "tfidf_lr_pred_dist": {
+    "neg": {
+      "douban": 0.2933,
+      "maoyan": 0.16
+    },
+    "neu": {
+      "douban": 0.16,
+      "maoyan": 0.12
+    },
+    "pos": {
+      "douban": 0.5467,
+      "maoyan": 0.72
+    }
+  },
+  "textcnn_pred_dist": {
+    "neg": {
+      "douban": 0.36,
+      "maoyan": 0.28
+    },
+    "neu": {
+      "douban": 0.2667,
+      "maoyan": 0.1933
+    },
+    "pos": {
+      "douban": 0.3733,
+      "maoyan": 0.5267
+    }
+  }
+}

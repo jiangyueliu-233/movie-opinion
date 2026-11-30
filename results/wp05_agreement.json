@@ -1,0 +1,75 @@
+{
+  "n_labeled": 300,
+  "kappa3": 0.415,
+  "agree3": 0.61,
+  "kappa3_ci": [
+    0.3344,
+    0.4965
+  ],
+  "kappa2": 0.5463,
+  "agree2": 0.7933,
+  "per_platform": [
+    {
+      "platform": "douban",
+      "n": 150,
+      "kappa3": 0.34,
+      "agree3": 0.56,
+      "kappa2": 0.5361,
+      "agree2": 0.8
+    },
+    {
+      "platform": "maoyan",
+      "n": 150,
+      "kappa3": 0.49,
+      "agree3": 0.66,
+      "kappa2": 0.5556,
+      "agree2": 0.7867
+    }
+  ],
+  "reweighted": [
+    {
+      "platform": "douban",
+      "pop_n": 3822,
+      "pop_pos": 0.3731,
+      "pop_neg": 0.3569,
+      "pop_rating_mean": 6.0659,
+      "text_pos": 0.3053,
+      "text_neu": 0.2711,
+      "text_neg": 0.4235,
+      "text_score": -0.1182,
+      "rating_pos_minus_text_pos_pp": 6.78,
+      "rating_scaled01": 0.6066,
+      "text_scaled01": 0.4409
+    },
+    {
+      "platform": "maoyan",
+      "pop_n": 3535,
+      "pop_pos": 0.8588,
+      "pop_neg": 0.0348,
+      "pop_rating_mean": 9.0263,
+      "text_pos": 0.7696,
+      "text_neu": 0.1648,
+      "text_neg": 0.0656,
+      "text_score": 0.704,
+      "rating_pos_minus_text_pos_pp": 8.92,
+      "rating_scaled01": 0.9026,
+      "text_scaled01": 0.852
+    }
+  ],
+  "gap_rating": 2.9604,
+  "gap_text_pos_pp": 46.43,
+  "gap_text_pos_pp_ci": [
+    35.21,
+    57.11
+  ],
+  "gap_text_neg_pp": -35.79,
+  "gap_text_neg_pp_ci": [
+    -42.77,
+    -28.66
+  ],
+  "gap_text_score": 0.8222,
+  "gap_text_score_ci": [
+    0.6741,
+    0.9638
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "model": "cross_platform_tfidf",
+  "douban_internal": {
+    "macro_f1": 0.5277,
+    "acc": 0.5554
+  },
+  "maoyan_internal": {
+    "macro_f1": 0.4977,
+    "acc": 0.8819
+  },
+  "douban2maoyan": {
+    "acc": 0.7327,
+    "macro_f1": 0.4501,
+    "pred_dist": {
+      "neg": 0.1684,
+      "neu": 0.1041,
+      "pos": 0.7275
+    },
+    "true_dist": {
+      "neg": 0.0327,
+      "neu": 0.1002,
+      "pos": 0.8671
+    }
+  },
+  "maoyan2douban": {
+    "acc": 0.3779,
+    "macro_f1": 0.1988,
+    "pred_dist": {
+      "neg": 0.0008,
+      "neu": 0.0143,
+      "pos": 0.985
+    },
+    "true_dist": {
+      "neg": 0.3584,
+      "neu": 0.27,
+      "pos": 0.3716
+    }
+  }
+}

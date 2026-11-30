@@ -1,0 +1,13 @@
+# 依赖清单（Python 3.12）
+# 说明：本项目在无网络预训练模型的环境下完成，未使用 transformers / HuggingFace，
+#      因此情感模型全部为自实现（TF-IDF+LR 用 NumPy，TextCNN 用 PyTorch）。
+
+numpy>=2.0
+pandas>=2.0
+jieba>=0.42
+torch>=2.0          # CPU 版即可；训练 TextCNN 约 2 分钟
+matplotlib>=3.8     # 出图
+Pillow>=10.0        # 图片尺寸与裁切
+lxml>=5.0           # 解析猫眼页面 meta
+python-docx>=1.1    # 报告排版
+openpyxl>=3.1       # 读取手工整理的表格

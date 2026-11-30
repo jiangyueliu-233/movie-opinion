@@ -1,0 +1,101 @@
+{
+  "version": "v1.0",
+  "frozen_at": "2026-11-30T17:52:00+08:00",
+  "frozen_by": "DSH",
+  "film_list": [
+    {
+      "title": "好东西",
+      "douban_id": "36154853",
+      "maoyan_id": "1491059",
+      "release": "2024-11-22"
+    },
+    {
+      "title": "周处除三害",
+      "douban_id": "36151692",
+      "maoyan_id": "1488960",
+      "release": "2024-03-01"
+    },
+    {
+      "title": "飞驰人生2",
+      "douban_id": "36369452",
+      "maoyan_id": "1495728",
+      "release": "2024-02-10"
+    },
+    {
+      "title": "第二十条",
+      "douban_id": "36208094",
+      "maoyan_id": "1489349",
+      "release": "2024-02-10"
+    },
+    {
+      "title": "热辣滚烫",
+      "douban_id": "36081094",
+      "maoyan_id": "1478901",
+      "release": "2024-02-10"
+    },
+    {
+      "title": "抓娃娃",
+      "douban_id": "36653918",
+      "maoyan_id": "1516983",
+      "release": "2024-07-16"
+    },
+    {
+      "title": "小小的我",
+      "douban_id": "36498717",
+      "maoyan_id": "1502244",
+      "release": "2024-12-27"
+    },
+    {
+      "title": "志愿军：存亡之战",
+      "douban_id": "36296618",
+      "maoyan_id": "1491310",
+      "release": "2024-09-30"
+    },
+    {
+      "title": "默杀",
+      "douban_id": "36877322",
+      "maoyan_id": "1528124",
+      "release": "2024-07-03"
+    }
+  ],
+  "film_list_sha256": "87feaff0b7d165d849ae3ad705640b295040b226f4b4bee3f9691682fa7a56df",
+  "sampling": {
+    "douban": {
+      "endpoint": "rexxar/api/v2/movie/{sid}/interests",
+      "count": 50,
+      "per_film": 150,
+      "order_by": "time",
+      "note": "实际返回最早 150 条，order_by 无效"
+    },
+    "maoyan": {
+      "endpoint": "mmdb/comments/movie/{mid}.json",
+      "limit": 30,
+      "per_film": 150,
+      "order": "最新优先",
+      "note": "无法回溯到上映期"
+    }
+  },
+  "scoring": {
+    "douban_scale": "1-5 星",
+    "maoyan_scale": "0-10 分",
+    "comparison_rule": "作品级评分直接比；评论级评分不平移，只做各自平台内的分布描述",
+    "sentiment_thresholds": {
+      "positive": "star>=4 (豆瓣) / score>=8 (猫眼)",
+      "negative": "star<=2 / score<=4",
+      "neutral": "其余"
+    },
+    "neutral_handling": "二分类指标排除中性；单独特报中性占比；RQ 结论在'排除中性'与'中性计入两类'两种口径各算一次"
+  },
+  "constraints": {
+    "no_login": true,
+    "request_delay_sec": 1.5,
+    "max_comments_per_film": 150
+  },
+  "changelog": [
+    {
+      "date": "2026-11-30",
+      "by": "DSH",
+      "change": "初版冻结：9 片片单、两平台各 150 条、评分阈值、中性处理口径"
+    }
+  ]
+}
