@@ -119,7 +119,19 @@
 | `film_douban_cv` / `maoyan_cv` | 0.1332 / **0.0279** | 同上（猫眼离散度＝豆瓣的 21%） |
 | `film_spearman` | **0.483** | 同上，26 部同名次相关 |
 | `film_pearson` | 0.473 | 同上 |
-| `film_pearson_douban_vs_gap` | **−0.963** | 同上（片越差，平台差越大） |
+| `film_pearson_douban_vs_gap` | **−0.963** | 同上（片越差，平台差越大）；差值含豆瓣项，带机械成分，仅作方向性提示 |
+
+### I-2. 口径更正（2026-12-01）
+
+原 `film_gap_mean` 命名有误导：它的 source 是 `rq2_film_textcnn.csv` 的 `gap_rating`，那是**每部片内评论级星级均值之差**（评论级口径），不是平台公布的影片分数之差。两种口径必须分开引用：
+
+| key | 值 | source | 口径 |
+|---|---|---|---|
+| `film_level_gap` | **+2.222** 分，95%CI [1.896, 2.535]，std 0.840，范围 0.3–3.9 | `results/film_scores.csv` 的 `douban_rate − maoyan_rate`（n=26），bootstrap 2000 次 | **作品级**（平台公布分） |
+| `film_gap_mean`（原名沿用） | **+3.016** 分，95%CI [2.63, 3.37] | `results/rq2_film_textcnn.csv` `gap_rating` | **评论级**（本文抽样逐条星级） |
+| `cmt_gap_same_batch` | **+2.960** 分（6.066 vs 9.026） | `results/wp05_reweighted.csv` 的 `pop_rating_mean` | 评论级，且与人工标注同一批（去重 + 长度≥6） |
+
+写作口径约定：称"平台评分"用 `film_level_gap`；与文本情感对比时用 `cmt_gap_same_batch`（折 29.6pp），二者不可混写。
 
 ## J. 三路模型（按影片 5 折；`metrics_*.json`）
 
