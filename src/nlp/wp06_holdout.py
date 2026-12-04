@@ -150,6 +150,12 @@ def main():
     print(f"\n耗时 {time.time()-t0:.0f}s")
     print("已写", save_json(res, "wp06_holdout.json"))
 
+    # 逐条预测落盘：供配对显著性检验（McNemar）与复核
+    per = pd.DataFrame({"anno_id": hum["anno_id"], "platform": hum["platform"], "bucket": hum["bucket"],
+                        "true": yhum, "lexicon": preds, "tfidf_lr": p_tfidf, "textcnn": p_cnn})
+    per.to_csv(os.path.join(ROOT, "results", "holdout_per_item.csv"), index=False, encoding="utf-8-sig")
+    print("已写 results/holdout_per_item.csv", len(per), "行")
+
 
 if __name__ == "__main__":
     main()
