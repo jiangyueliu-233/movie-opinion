@@ -22,6 +22,18 @@ samples/*.csv
 # 生成物
 docs/_preview/
 docs/*.pdf
+docs/**/*.pdf
+
+# 与外部 AI 协作的中间材料（审稿意见、派发任务卡、打包 zip）：属过程文档，不入库
+给Kimi_*.zip
+给豆包_*.zip
+docs/给豆包/
+docs/给Kimi_*/
+docs/审稿意见_*.md
+docs/给豆包*.md
+docs/给Kimi*.md
+docs/任务书_*.docx
+docs/*任务书*.docx
 
 # 保留：results/ 下的汇总指标（metrics_*.json、rq1_*.json、wp05/06、film_scores、table2 等）
 #      —— 它们不含原始文本，是报告数字的直接来源，需要随仓库一起走
