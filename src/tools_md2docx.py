@@ -24,7 +24,7 @@ SRC = os.path.join(ROOT, "docs", "报告正文v1.md")
 DEFAULT_OUT = os.path.join(ROOT, "docs", "学号-姓名.docx")
 
 HEI, SONG = "黑体", "宋体"
-MAX_H = 7.0  # 图片最大高度 cm
+MAX_H = 5.8  # 图片最大高度 cm
 CAP_RE = re.compile(r"^\*([图表]\s*\d+.*)\*$")
 TABLE_RE = re.compile(r"^\|(.+)\|\s*$")
 SEP_RE = re.compile(r"^\|[\s:|-]+\|\s*$")
@@ -47,8 +47,8 @@ def set_font(run, size, bold=False, name=SONG, color=None):
         run.font.color.rgb = color
 
 
-def para(doc, text, size=10.5, bold=False, align=None, indent=True, name=SONG,
-         after=2, before=0, line=1.18, color=None, keep_next=False):
+def para(doc, text, size=10.0, bold=False, align=None, indent=True, name=SONG,
+         after=1, before=0, line=1.08, color=None, keep_next=False):
     p = doc.add_paragraph()
     pf = p.paragraph_format
     pf.space_after, pf.space_before = Pt(after), Pt(before)
@@ -69,7 +69,7 @@ def add_image(doc, path):
         return False
     from PIL import Image
     w, h = Image.open(full).size
-    width = 11.6 if h / w <= 0.6 else min(11.6, MAX_H * w / h)
+    width = 11.0 if h / w <= 0.6 else min(11.0, MAX_H * w / h)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(3)
@@ -81,7 +81,7 @@ def add_image(doc, path):
 
 def add_table(doc, rows, caption=None):
     if caption:
-        para(doc, caption, size=9, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False,
+        para(doc, caption, size=8.5, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False,
              before=5, after=2, line=1.0, keep_next=True)
     t = doc.add_table(rows=len(rows), cols=len(rows[0]))
     t.style = "Table Grid"
@@ -158,8 +158,8 @@ def main():
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.top_margin = sec.bottom_margin = Cm(2.3)
-    sec.left_margin = sec.right_margin = Cm(2.5)
+    sec.top_margin = sec.bottom_margin = Cm(2.0)
+    sec.left_margin = sec.right_margin = Cm(2.4)
     st = doc.styles["Normal"]
     st.font.name = SONG
     st.font.size = Pt(10.5)
@@ -172,7 +172,7 @@ def main():
             para(doc, b[1], size=15.5, bold=True, name=HEI,
                  align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, before=0, after=6, line=1.1)
         elif kind == "h1":
-            para(doc, b[1], size=12, bold=True, name=HEI, indent=False, before=8, after=3,
+            para(doc, b[1], size=12, bold=True, name=HEI, indent=False, before=6, after=2,
                  keep_next=True)
         elif kind == "h2":
             para(doc, b[1], size=10.5, bold=True, name=HEI, indent=False, before=5, after=2,
@@ -180,8 +180,8 @@ def main():
         elif kind == "img":
             n_img += add_image(doc, b[1])
         elif kind == "cap":
-            para(doc, b[1], size=9, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False,
-                 before=1, after=7, line=1.0, color=RGBColor(0x33, 0x33, 0x33))
+            para(doc, b[1], size=8.5, align=WD_ALIGN_PARAGRAPH.CENTER, indent=False,
+                 before=1, after=5, line=1.0, color=RGBColor(0x33, 0x33, 0x33))
         elif kind == "table":
             add_table(doc, b[1], b[2])
             n_tab += 1

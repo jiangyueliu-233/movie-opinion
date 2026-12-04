@@ -87,8 +87,8 @@ def fig2():
         print("fig2 skipped: film_scores.csv 缺列", list(d.columns)); return
     d = d.dropna(subset=["douban", "maoyan"]).copy()
     d["gap"] = d["maoyan"] - d["douban"]
-    fig, ax = plt.subplots(figsize=(5.4, 4.6))
-    ax.scatter(d["douban"], d["maoyan"], s=42, c=d["gap"], cmap="YlOrRd",
+    fig, ax = plt.subplots(figsize=(6.3, 3.5))
+    ax.scatter(d["douban"], d["maoyan"], s=46, c=d["gap"], cmap="YlOrRd",
                edgecolor="#444", linewidth=.6, zorder=3, vmin=0, vmax=d["gap"].max())
     lo, hi = 2, 10
     ax.plot([lo, hi], [lo, hi], ls="--", c="#999", lw=1, label="两平台评分相同 (y=x)")
@@ -96,22 +96,22 @@ def fig2():
     xs = np.linspace(d["douban"].min(), d["douban"].max(), 50)
     ax.plot(xs, k * xs + b, c=C_MY, lw=1.6, label=f"拟合 y={k:.2f}x+{b:.2f}")
     tops = d.nlargest(2, "gap").reset_index(drop=True)
-    slots = [(0.40, 0.30), (0.40, 0.16)]
+    slots = [(0.44, 0.34), (0.44, 0.19)]
     for i, r in tops.iterrows():
         ax.annotate(f"{r['film']}：豆瓣 {r['douban']:.1f} → 猫眼 {r['maoyan']:.1f}（+{r['gap']:.1f}）",
                     xy=(r["douban"], r["maoyan"]), xytext=slots[i % 2],
-                    textcoords="axes fraction", fontsize=7, ha="left", va="center",
+                    textcoords="axes fraction", fontsize=8.5, ha="left", va="center",
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#bbb", lw=.6, alpha=.95),
                     arrowprops=dict(arrowstyle="-|>", color="#999", lw=.8,
                                     shrinkA=2, shrinkB=5,
                                     connectionstyle="arc3,rad=0.15"))
     ax.text(0.03, 0.97, f"作品级评分平均差 +{d['gap'].mean():.2f} 分\nPearson r = {np.corrcoef(d['douban'], d['maoyan'])[0,1]:.3f}",
-            transform=ax.transAxes, fontsize=7.5, va="top",
+            transform=ax.transAxes, fontsize=9.5, va="top",
             bbox=dict(boxstyle="round,pad=0.35", fc="#fff8e6", ec="#e0c98a", lw=.6))
-    ax.set_xlabel("豆瓣评分（10 分制）", fontsize=9)
-    ax.set_ylabel("猫眼购票评分", fontsize=9)
-    ax.set_title(f"同片跨平台评分（n={len(d)} 部）", fontsize=10)
-    ax.grid(alpha=.25, ls=":"); ax.legend(fontsize=7.5, frameon=False, loc="lower right")
+    ax.set_xlabel("豆瓣评分（10 分制）", fontsize=11)
+    ax.set_ylabel("猫眼购票评分", fontsize=11)
+    ax.set_title(f"同片跨平台评分（n={len(d)} 部）", fontsize=12)
+    ax.grid(alpha=.25, ls=":"); ax.tick_params(labelsize=10); ax.legend(fontsize=8.5, frameon=True, framealpha=.9, edgecolor="#ddd", loc="lower left")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig2_scatter.png"), bbox_inches="tight")
     plt.close(fig)
     print("fig2 ok")
