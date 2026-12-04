@@ -275,7 +275,7 @@ source：`results/rq2_calibration.json`、`results/tableA_calibration.md`、`res
 | `majority_baseline` | 全体 **0.383**（多数类 neg）；豆瓣 0.433；猫眼 0.440 | 同上 |
 | `lexicon_vs_human_dist` | 词典法判正率：豆瓣 27.3% / 猫眼 38.7%；判负率 14.0% / 20.7%（与人工 30.5% / 77.0% 差得远，负面尤甚） | 同上 |
 | `lexicon_neg_underread` | 300 条上：词典判负 豆瓣 **14.0%** / 猫眼 20.7%；人工判负 豆瓣 **43.3%** / 猫眼 33.3%。判正率却接近（豆瓣 27.3% vs 29.3%；猫眼 38.7% vs 44.0%）→ 偏差集中在负面漏读 | `results/holdout_per_item.csv` |
-| `table1_films` | 报告表 1 的 10 部（含《一闪一闪亮星星》5.0/8.9、《消失的她》6.2/9.2、《无名》6.6/9.0、《满江红》7.0/9.4）逐条见 `results/table2_films.csv`；E 节那张 9 部表是 G0 阶段样本，非报告用表 | `results/table2_films.csv` |
+| `table1_films` | 报告表 1 的 8 部（含《一闪一闪亮星星》5.0/8.9、《坚如磐石》6.0/8.7、《满江红》7.0/9.4、《保你平安》7.7/9.3）逐条见 `results/table2_films.csv`；E 节那张 9 部表是 G0 阶段样本，非报告用表 | `results/table2_films.csv` |
 | `fig1_annotated_films` | 图 1 标注的两部极端案例：《一闪一闪亮星星》5.0 → 8.9（+3.9）、《人生路不熟》5.8 → 9.2（+3.4） | `results/film_scores.csv` |
 
 >
