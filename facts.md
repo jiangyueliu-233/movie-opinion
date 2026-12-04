@@ -226,6 +226,8 @@ source：`results/rq2_calibration.json`、`results/tableA_calibration.md`、`res
 | `wp05_gap_rating` | **+2.960** / 10（猫眼 − 豆瓣，本口径） |
 | `wp05_gap_text_pos` | **+46.4pp**，95%CI [+35.2, +57.1] |
 | `wp05_gap_text_neg` | **−35.8pp**，95%CI [−42.8, −28.7] |
+| `rating_gap_pos_ci` | 评分侧正面率差 **+48.6pp**，95%CI **[+44.6, +52.6]**（按影片整片 cluster bootstrap，5000 次，`rng=default_rng(42)`；26 部片，`labelled()`＋去重＋长度≥6） |
+| `rating_gap_neg_ci` | 评分侧负面率差 **−32.2pp**，95%CI **[−36.9, −27.3]**（同上口径） |
 | `wp05_gap_text_score` | **+0.822**（−1..+1 刻度），95%CI [+0.674, +0.964] |
 | `gap_same_scale_rating` | 评分侧 +29.6pp（折算到 [0,1]） |
 | `gap_same_scale_text` | **文本侧 +41.1pp**（折算到 [0,1]） |

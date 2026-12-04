@@ -24,7 +24,7 @@ SRC = os.path.join(ROOT, "docs", "报告正文v1.md")
 DEFAULT_OUT = os.path.join(ROOT, "docs", "学号-姓名.docx")
 
 HEI, SONG = "黑体", "宋体"
-MAX_H = 5.8  # 图片最大高度 cm
+MAX_H = 5.1  # 图片最大高度 cm
 CAP_RE = re.compile(r"^\*([图表]\s*\d+.*)\*$")
 TABLE_RE = re.compile(r"^\|(.+)\|\s*$")
 SEP_RE = re.compile(r"^\|[\s:|-]+\|\s*$")
@@ -69,7 +69,7 @@ def add_image(doc, path):
         return False
     from PIL import Image
     w, h = Image.open(full).size
-    width = 11.0 if h / w <= 0.6 else min(11.0, MAX_H * w / h)
+    width = 10.6 if h / w <= 0.6 else min(10.6, MAX_H * w / h)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(3)
@@ -158,8 +158,8 @@ def main():
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.top_margin = sec.bottom_margin = Cm(2.0)
-    sec.left_margin = sec.right_margin = Cm(2.4)
+    sec.top_margin = sec.bottom_margin = Cm(1.9)
+    sec.left_margin = sec.right_margin = Cm(2.0)
     st = doc.styles["Normal"]
     st.font.name = SONG
     st.font.size = Pt(10.5)
