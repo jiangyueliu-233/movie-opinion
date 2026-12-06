@@ -273,6 +273,8 @@ source：`results/rq2_calibration.json`、`results/tableA_calibration.md`、`res
 | `mcnemar_textcnn_vs_lexicon` | 全体：b=71 / c=47，**p=0.0338** | 同上 |
 | `mcnemar_lr_vs_lexicon` | b=66 / c=64，p=0.9302（无差别） | 同上 |
 | `majority_baseline` | 全体 **0.383**（多数类 neg）；豆瓣 0.433；猫眼 0.440 | 同上 |
+| `len_robust_text_gap` | 按字数三分档（短 ≤12 字 / 中 13–36 / 长 >36）后，猫眼文本正面占比相对豆瓣的差：+29.2pp / +22.7pp / +5.0pp，方向稳定、幅度随文本变长收窄；豆瓣短评档仅 n=18 | `results/length_robustness.json` |
+| `len_robust_cnn` | 分档 TextCNN 对人工标签的准确率：豆瓣 短 0.3333(n=18) / 中 0.5192(n=52) / 长 0.7125(n=80)；猫眼 0.7647(n=85) / 0.6444(n=45) / 0.7500(n=20) → 平台落差集中在短文段 | `results/length_robustness.json` |
 | `lexicon_vs_human_dist` | 词典法判正率：豆瓣 27.3% / 猫眼 38.7%；判负率 14.0% / 20.7%（与人工 30.5% / 77.0% 差得远，负面尤甚） | 同上 |
 | `lexicon_neg_underread` | 300 条上：词典判负 豆瓣 **14.0%** / 猫眼 20.7%；人工判负 豆瓣 **43.3%** / 猫眼 33.3%。判正率却接近（豆瓣 27.3% vs 29.3%；猫眼 38.7% vs 44.0%）→ 偏差集中在负面漏读 | `results/holdout_per_item.csv` |
 | `table1_films` | 报告表 1 的 8 部（含《一闪一闪亮星星》5.0/8.9、《坚如磐石》6.0/8.7、《满江红》7.0/9.4、《保你平安》7.7/9.3）逐条见 `results/table2_films.csv`；E 节那张 9 部表是 G0 阶段样本，非报告用表 | `results/table2_films.csv` |
