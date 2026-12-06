@@ -24,7 +24,7 @@ SRC = os.path.join(ROOT, "docs", "报告正文v1.md")
 DEFAULT_OUT = os.path.join(ROOT, "docs", "学号-姓名.docx")
 
 HEI, SONG = "黑体", "宋体"
-MAX_H = 5.2  # 图片最大高度 cm
+MAX_H = 5.9  # 图片最大高度 cm
 CAP_RE = re.compile(r"^\*([图表]\s*\d+.*)\*$")
 TABLE_RE = re.compile(r"^\|(.+)\|\s*$")
 SEP_RE = re.compile(r"^\|[\s:|-]+\|\s*$")
@@ -48,7 +48,7 @@ def set_font(run, size, bold=False, name=SONG, color=None):
 
 
 def para(doc, text, size=10.0, bold=False, align=None, indent=True, name=SONG,
-         after=1, before=0, line=1.08, color=None, keep_next=False):
+         after=1, before=0, line=1.17, color=None, keep_next=False):
     p = doc.add_paragraph()
     pf = p.paragraph_format
     pf.space_after, pf.space_before = Pt(after), Pt(before)
@@ -69,7 +69,7 @@ def add_image(doc, path):
         return False
     from PIL import Image
     w, h = Image.open(full).size
-    width = min(10.4, MAX_H * w / h)
+    width = min(10.8, MAX_H * w / h)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(3)
